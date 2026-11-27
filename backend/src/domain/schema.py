@@ -11,6 +11,10 @@ CATEGORIES = {'material': '毛料', 'process_use': '工艺用途'}
 FIELDS = {'id': '刷束编号', **{key: spec[0] for key, spec in DIMENSIONS.items()}, **CATEGORIES}
 MIN_ROWS = 6
 MAX_ROWS = 5000
+CALIBRATION_TOLERANCES = {
+    'length_tolerance_mm': ('长度校准偏差范围（±mm）', 0.0, 2.0),
+    'diameter_tolerance_mm': ('束径校准偏差范围（±mm）', 0.0, 1.0),
+}
 
 
 def text_cell(value, limit):

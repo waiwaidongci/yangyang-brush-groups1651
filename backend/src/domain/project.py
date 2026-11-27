@@ -4,7 +4,7 @@ from .clustering import MixedData, fit
 from .diagnostics import assess_members, warnings_for
 from .fixtures import DATASET_NAME, demo_rows as demo_rows
 from .reporting import report_tables
-from .schema import FIELDS, normalize_rows as normalize_rows
+from .schema import CALIBRATION_TOLERANCES, FIELDS, normalize_rows as normalize_rows
 
 
 SETTINGS = (
@@ -18,7 +18,16 @@ SPEC = {
     'fields': FIELDS.copy(),
     'settings': [dict(zip(('key', 'label', 'default', 'min', 'max', 'step'), setting))
                  for setting in SETTINGS],
-    'modules': {'datasets': '植毛台账', 'runs': '换模分组运行', 'results': '换模交接单', 'reviews': '换模复核'},
+    'modules': {'datasets': '植毛台账', 'runs': '换模分组运行', 'results': '换模交接单',
+                'reviews': '换模复核', 'calibration': '卡尺校准改判评估'},
+    'calibration': {
+        'tolerances': {key: {'label': label, 'min': minimum, 'max': maximum}
+                       for key, (label, minimum, maximum) in CALIBRATION_TOLERANCES.items()},
+        'rule': '同一把卡尺测量的刷束共用一对长度与束径偏差，各自在校准范围内取值；'
+                '根数与类别照旧，距离打平留原组。',
+        'conclusion': '按组报告最多可同时改判的束数，以及达到它的各卡尺偏差与刷束编号；'
+                      '规则更新后受影响组的当前结论失效重算，旧结论按出具时的记录复现。',
+    },
     'limitation': '分组以当前台账的尺寸与类目为依据。共模要通过首件试装，组号仅在本次运行内使用。',
     'dataset_name': DATASET_NAME,
     'recommendation': '先按边界与类别核对清单复测或核对工单，再用每组代表刷束做首件试装。',

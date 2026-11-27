@@ -24,6 +24,7 @@ API 默认监听 `127.0.0.1:19346`。接口文档在 `/api/docs`，机器可读�
 2. `GET /api/spec` 查看 CSV 列、参数和结果口径。`GET /api/datasets` 查找演示台账，或用 `POST /api/datasets` 提交带 `name`、`csv` 的 JSON。
 3. `POST /api/runs` 提交 `dataset_id`、`label` 和可选的 `settings`。响应包含运行 ID 及最终状态。`GET /api/runs/{id}` 返回业务指标、表格或失败原因。
 4. 负责人调用 `POST /api/runs/{id}/review`，提交 `decision`（`approved` 或 `rejected`）和 `note`。批准后可通过 `GET /api/runs/{id}/export/{table_key}` 下载业务表。表名和字段从运行结果取得。
+5. 已批准的运行可评估卡尺校准改判。`POST /api/runs/{id}/calibration/rules` 提交 `length_tolerance_mm`、`diameter_tolerance_mm` 和 `calipers`（卡尺编号到刷束编号列表），每次提交生成新规则版本，受影响组的当前结论失效重算。`GET /api/runs/{id}/calibration` 查看各组当前结论（最多同时改判束数、证例偏差与刷束编号），`GET /api/runs/{id}/calibration/history` 查看规则版本与失效结论，`GET /api/runs/{id}/calibration/conclusions/{cid}` 查看出具时的完整快照，`POST /api/runs/{id}/calibration/conclusions/{cid}/reproduce` 按快照复现旧结论。
 
 ## 代码与配置
 
